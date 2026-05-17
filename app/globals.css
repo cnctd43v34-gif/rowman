@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   ROWMAN — Brand Font
+   ========================================================================= */
+@font-face {
+  font-family: 'Helvetica Neue Rowman';
+  src: url('/brand/HelveticaNeue-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+:root {
+  --color-bg: #030303;
+  --color-bg-soft: #0a0608;
+  --color-fg: #ffffff;
+  --color-accent: #e879f9;
+  --color-accent-soft: #f0abfc;
+  --color-accent-glow: rgba(217, 70, 239, 0.6);
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: 'Helvetica Neue Rowman', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================================
+   Component Utilities
+   ========================================================================= */
+@layer components {
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.32em] text-accent-soft;
+  }
+  .eyebrow-white {
+    @apply text-xs uppercase tracking-[0.32em] text-white/70;
+  }
+}
+
+/* =========================================================================
+   Custom selection color
+   ========================================================================= */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Fade-out gradient mask for borderless hero image */
+.mask-fade-vertical {
+  mask-image: linear-gradient(180deg, transparent 0%, black 8%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 8%, black 88%, transparent 100%);
+}
